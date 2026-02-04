@@ -1,0 +1,476 @@
+% !TEX TS-program = xelatex
+\documentclass{../leelavati}
+
+\begin{document}
+\selectlanguage{odia}
+
+\title{\LARGE ମର୍କେଟର୍ ମାନଚିତ୍ରର କାହାଣୀ - ଭାଗ ୧ \vskip 0.04in \large The Story of the Mercator Map - Part 1}
+\author{\AuthorDual{ସୌମ୍ୟଶାନ୍ତ ନାୟକ}{Soumyashant Nayak}}
+\date{}
+\maketitle
+
+\setstretch{1.2}
+\begin{abstract}
+For centuries, navigating the open ocean was a high-stakes challenge of geometry and survival. This article is the first of a two-part series which follows the transition from the usage of environmental cues to the mathematical precision of modern cartography. We look at the geometric challenges of flattening a round Earth onto a flat grid and why simple maps can lead sailors astray. Ultimately, it is a story of how the vastness of the sea forced us to invent the clever coordinate systems that organized our world.
+\end{abstract}
+
+\setstretch{1.35}
+
+\section{ନୌଚାଳନାରେ ସଠିକ୍ ଅବସ୍ଥିତି ନିର୍ଣ୍ଣୟର ଜଟିଳତା}
+
+ଆଜିକାଲି ପକେଟ୍‌ରେ ଧରି ବୁଲୁଥିବା ଗୋଟିଏ ଛୋଟ ସ୍ମାର୍ଟଫୋନ୍ ଭିତରେ ହିଁ ଜିପିଏସ୍ (GPS) ଏବଂ ଗୁଗୁଲ୍ ମ୍ୟାପ୍ସ (Google Maps) ପରି ଡିଜିଟାଲ୍ ମାନଚିତ୍ର ରହୁଛି। ତେଣୁ ନୌଚାଳନା ଯେ ଦିନେ 'ସଠିକ୍ ଅବସ୍ଥିତି' ଜାଣିବା ଉପରେ ଆଧାରିତ ନଥିଲା, ସେକଥା ଭାବି ହୁଏ ନାହିଁ।  ଅଥଳ ସମୁଦ୍ର ମଝିରେ ଥରେ କୂଳ ଆଖି ଆଗରୁ ହଜିଗଲା ପରେ, ନିଜର ସଠିକ୍ ଅବସ୍ଥିତି ଜାଣିବା ଇତିହାସର ଅଧିକାଂଶ ନାବିକଙ୍କ ପାଇଁ ପ୍ରାୟ ଅସମ୍ଭବ ଥିଲା। 
+
+ଯଦିଓ ଦ୍ୱିତୀୟ ଶତାବ୍ଦୀରେ ଗ୍ରୀକ୍ ପଣ୍ଡିତ ଟଲେମି (Ptolemy) ତାଙ୍କ ପୁସ୍ତକ 'ଜିଓଗ୍ରାଫିଆ' (Geographia) ରେ ପୃଥିବୀକୁ ଅକ୍ଷାଂଶ (latitude) ଓ ଦ୍ରାଘିମାର (longitude) ଏକ ଗ୍ରିଡ୍ ଭାବେ ବର୍ଣ୍ଣନା କରିସାରିଥିଲେ, ତଥାପି ସେହି ଦୁଇଟି ସ୍ଥାନାଙ୍କ (coordinate) ମାଧ୍ୟମରେ ବାସ୍ତବ ଜଗତରେ ପଥ ଖୋଜିବା ପାଇଁ ମଣିଷକୁ ଆହୁରି ଅନେକ ଶତାବ୍ଦୀ ସଂଘର୍ଷ କରିବାକୁ ପଡ଼ିଥିଲା।
+
+ଏହା ବୁଦ୍ଧିମତାର ବିଫଳତା ନଥିଲା; ବରଂ ଏହା ପୃଥିବୀର ପ୍ରାକୃତିକ ସଂରଚନାର ଏକ ପରିଣାମ ଥିଲା। ପୃଥିବୀ ନିଜ ଅକ୍ଷ ଚାରିପଟେ ଆବର୍ତ୍ତନ କରୁଥିବାରୁ ଏହା ସ୍ୱାଭାବିକ ଭାବେ ଦୁଇଟି ମେରୁ (pole) ସୃଷ୍ଟି କରେ ଏବଂ ଏହି ଦୁଇ ମେରୁଠାରୁ ସମାନ ଦୂରତାରେ ରହିଥାଏ ବିଷୁବବୃତ୍ତ (equator)। ଏହି ଭୌଗୋଳିକ ତଥ୍ୟ ହିଁ ଅକ୍ଷାଂଶକୁ ବ୍ୟାଖ୍ୟା କରିବା ଏବଂ ମାପିବା ପାଇଁ ଏକ ସ୍ୱାଭାବିକ ଆଧାର ପ୍ରଦାନ କରେ। ସେଥିପାଇଁ ସୂର୍ଯ୍ୟ କିମ୍ବା ତାରାମାନଙ୍କ ସାହାଯ୍ୟରେ ଅକ୍ଷାଂଶ ଆକଳନ ସହଜରେ କରାଯାଇପାରୁଥିଲା (ସମସ୍ୟା \ref{artprob:altitude} ଦେଖ)।
+
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}
+\node[anchor=center, inner sep=0] (image) at (0,0) {
+\includegraphics[width=.77\linewidth, angle=0]{grid_Orthographic.pdf}
+    };
+\def\r{2.64}
+\coordinate (O) at (0,0);
+\fill (O) circle (1.2pt) node[below] {$\textbf{O}$};
+\coordinate (N) at (0,\r);
+\fill (N) circle (1.2pt) node[above left] {$N$};
+\draw[thick,dashed,->] (N) -- ++(0,1.0)
+node[above] {ଧ୍ରୁବତାରା};
+\coordinate (S) at (0,-\r);
+\fill (S) circle (1.2pt) node[below] {$S$};
+
+\coordinate (P) at ($(O)+(25:\r)$);
+\draw[dashed] (O) -- (P);
+\coordinate (H) at ($(P)+(115:2cm)$);
+\coordinate (PN) at ($(P) + (0,2.4)$);
+\fill (P) circle (1.2pt) node[right] {$\textbf{P}$};
+\draw[thick,dashed,->] (P) -- (PN) node[above] {ଧ୍ରୁବତାରା};
+\draw[thick, ->] (P) -- (H)  node[shift={(130:0.3)}] {ଉତ୍ତରଦିଗ};
+\draw[thick] (P) -- ++(-60:1cm);
+
+\foreach \a/\lbl in {
+  -60/{60^\circ S},
+  -40/{40^\circ S},
+  -20/{20^\circ S},
+   0/{0^\circ},
+  20/{20^\circ N},
+  40/{40^\circ N},
+  60/{60^\circ N}
+}{
+  \node[left] at ($(O)+(180-\a:\r)$) {$\lbl$};
+}
+
+\coordinate (E) at (\r,0);
+\tkzMarkAngle[size=0.8, mark=none, arc=l](E,O,P)
+\tkzLabelAngle[pos=1.2](E,O,P){$\phi$}
+
+\tkzMarkAngle[size=0.8, mark=none, arc=l](PN,P,H)
+\tkzLabelAngle[pos=1.2](PN,P,H){$\psi$}
+
+\end{tikzpicture}
+    \caption{ଅବସ୍ଥିତି $P$ ଠାରେ ଉତ୍ତରଦିଗ ଓ ଧ୍ରୁବତାରାର ଦିଗ}
+    \label{fig:alt_lat}
+\end{figure}
+
+\begin{artprobox}
+ପ୍ରତିଛବି \ref{fig:alt_lat} ରେ, ଅକ୍ଷାଂଶ $\phi$ ର ସହାୟତାରେ $\psi$ କୋଣର ମାପ ନିର୍ଣ୍ଣୟ କର।
+\end{artprobox}
+
+\begin{artprobox}[altitude]
+ଧର, $P$ ପୃଥିବୀ ପୃଷ୍ଠରେ ତୁମ ଅବସ୍ଥିତିକୁ ସୂଚାଉଛି। ରାତିର ଆକାଶକୁ ନିରୀକ୍ଷଣ କରି ଏବଂ ସେକ୍ସଟାଣ୍ଟ (sextant) ପରି ଏକ କୋଣମାପକ ଯନ୍ତ୍ର ସାହାଯ୍ୟରେ କୋଣ $\psi$ ନିର୍ଣ୍ଣୟ କରିବା ପାଇଁ ଏକ କୌଶଳ ପ୍ରସ୍ତୁତ କର। ଉପରୋକ୍ତ ସମସ୍ୟାର ସମାଧାନକୁ ଭିତ୍ତି କରି ଓ $\psi$ ବ୍ୟବହାର କରି, ନିଜର ଅକ୍ଷାଂଶ ନିର୍ଣ୍ଣୟ କର।
+\end{artprobox}
+\vspace{-.1cm}
+
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[scale=.7]
+
+\coordinate (p) at (0,.7);
+\node at (p) {\faStar};
+
+\draw[black, dashed, thick] (p) -- (0,-2);
+\node[left] at (0,-.3) {$\psi$};
+\node[above] at (0,.9) {ଧ୍ରୁବତାରା};
+
+\node at (3.75,2.5) {ତାରାର};
+\node at (3.75,2) {ଅହୋରାତ୍ର ବୃତ୍ତ};
+
+\tkzDrawArc[R, color=magHighlight, dashed, thick, ->](p, 1.5cm)(0, 330)
+\coordinate (s1) at ($(p) + (-15:1.5cm)$);
+\node[scale=.5] at (s1) {\faStar};
+
+\tkzDrawArc[R, color=magHighlight, dashed, thick, ->](p, 3cm)(20, 240)
+\tkzDrawArc[R, color=magHighlight, dashed, thick, ->](p, 3cm)(300, 370)
+\coordinate (s1) at ($(p) + (15:3cm)$);
+\node[scale=.5] at (s1) {\faStar};
+
+\draw[magHighlight, line width=1pt]
+  (-4,-2.5) .. controls (0,-1.9) .. (4,-2.5);
+
+  \node[scale=3.5, text=black!80] at (0,-2.2) {\faUser};
+
+\end{tikzpicture}
+    \caption{ଧ୍ରୁବତାରାର କୌଣିକ ଉଚ୍ଚତା $\psi$}
+    \label{fig:pole_star_horizon}
+\end{figure}
+\vspace{-.2cm}
+
+
+ବିଷୁବବୃତ୍ତ ଯେପରି ଅକ୍ଷାଂଶ ପାଇଁ ଏକ ପ୍ରାକୃତିକ ଆଧାର, ଦ୍ରାଘିମା ପାଇଁ ସେପରି କୌଣସି ସ୍ଵାଭାବିକ ଆରମ୍ଭ ବିନ୍ଦୁ (origin) ନାହିଁ। ଆଜି ଆମେ ବ୍ୟବହାର କରୁଥିବା 'ଗ୍ରୀନଉଇଚ୍ ମେରିଡିଆନ୍' (Greenwich Meridian) କେବଳ ଏକ ସର୍ବସମ୍ମତ ଇଚ୍ଛାଧୀନ ନିଷ୍ପତ୍ତି ମାତ୍ର।  ଦ୍ରାଘିମା ନିର୍ଣ୍ଣୟ କରିବା ପାଇଁ ନିଜର ସ୍ଥାନୀୟ ସମୟକୁ (local time) ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ଆଧାର ଦ୍ରାଘିମାର (reference longitude) ସମୟ ସହିତ ତୁଳନା କରିବାକୁ ପଡ଼ିଥାଏ। ସାମୁଦ୍ରିକ କାଳମାପକର (marine chronometer) ଉଦ୍ଭାବନ ପୂର୍ବରୁ, ଦୋଳାୟମାନ ଜାହାଜରେ ସଠିକ୍ ସମୟ ରଖିବା ସମ୍ଭବ ନଥିଲା, ଯାହା ଫଳରେ ଦ୍ରାଘିମା ନିର୍ଣ୍ଣୟ କରିବା ଅସମ୍ଭବ ହୋଇପଡ଼ୁଥିଲା। 
+
+
+\begin{transtable}
+ଅକ୍ଷାଂଶ & latitude & ମେରୁ & pole \\ 
+ଦ୍ରାଘିମା & longitude & ମାନଚିତ୍ର & map \\ 
+ବିଷୁବବୃତ୍ତ & equator & ଅକ୍ଷ & axis \\
+କାଳମାପକ & chronometer &  ଆବର୍ତ୍ତନ & rotation\\
+ନୌଚାଳନା & navigation & ସ୍ଥାନାଙ୍କ & coordinate 
+\end{transtable}
+
+\section{ମାନଚିତ୍ର ବିହୀନ ପାରମ୍ପରିକ ନୌଚାଳନା}
+
+ଜଣେ ନାବିକ ନିଜର ଉତ୍ତର-ଦକ୍ଷିଣ ଅବସ୍ଥିତି ଜାଣିପାରୁଥିଲେ ମଧ୍ୟ, ପୂର୍ବ-ପଶ୍ଚିମ ଅବସ୍ଥିତିରେ ସବୁବେଳେ ଅନିଶ୍ଚିତତା ରହୁଥିଲା।
+\begin{questionbox}
+ଏହି ସମସ୍ୟା ସତ୍ତ୍ୱେ ଜାହାଜଗୁଡ଼ିକ ନିୟମିତ ଭାବେ ସମୁଦ୍ର ପାର ହେଉଥିଲେ; ଏହା କିପରି ସମ୍ଭବ ହେଉଥିଲା?
+\end{questionbox}
+
+ମହାନଦୀର ମୁହାଣରୁ ଦକ୍ଷିଣ-ପୂର୍ବ ଏସିଆ ଅଭିମୁଖେ ଯାତ୍ରା କରୁଥିବା କଳିଙ୍ଗର ନାବିକମାନଙ୍କ କଥା ଚିନ୍ତା କରନ୍ତୁ। ସେମାନଙ୍କର ନୌଚାଳନା କୌଣସି ମାନଚିତ୍ର କିମ୍ବା ଅକ୍ଷାଂଶ-ଦ୍ରାଘିମାର ସ୍ଥାନାଙ୍କ ଗ୍ରିଡ୍ ଉପରେ ନିଜର ଅବସ୍ଥିତି ଚିହ୍ନଟ କରିବା ଉପରେ ନିର୍ଭର କରୁନଥିଲା। ବରଂ, ଏହା ପରିବେଶର ଏକ ଗଭୀର ବୁଝାମଣା ଉପରେ ଆଧାରିତ ଥିଲା।
+
+ସେମାନେ ମୌସୁମୀ ବାୟୁର ଗତିପଥକୁ ଅନୁସରଣ କରୁଥିଲେ, ଯାହା ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ସମୟ-ଚକ୍ର ଅନୁସାରେ ନିଜର ଦିଗ ପରିବର୍ତ୍ତନ କରିଥାଏ। ସମ୍ଭବ ହେଲେ ସେମାନେ ଉପକୂଳ ଅନୁସରଣ କରୁଥିଲେ, ଗୋଟିଏ ବନ୍ଦରରୁ ଅନ୍ୟ ବନ୍ଦରକୁ ଯାଉଥିଲେ ଏବଂ ଦ୍ୱୀପପୁଞ୍ଜଗୁଡ଼ିକୁ ପାହାଚ ଭାବରେ ବ୍ୟବହାର କରୁଥିଲେ। ସେମାନଙ୍କୁ ସମୁଦ୍ରରୁ ବିଭିନ୍ନ ସଙ୍କେତ ପଢ଼ିବାକୁ ପଡ଼ୁଥିଲା: ଯଥା ଲହରୀର ଦିଗ ବା ଗତି, ପକ୍ଷୀ ଓ ଜଳଜ ଉଦ୍ଭିଦମାନଙ୍କର ଉପସ୍ଥିତି, ସମୁଦ୍ର ପାଣିର ରଙ୍ଗରେ ପରିବର୍ତ୍ତନ ଏବଂ ପବନରେ ଭାସି ଆସୁଥିବା ସ୍ଥଳଭାଗର ବାସ୍ନା।
+
+କିନ୍ତୁ, ଯେତେବେଳେ ସମୁଦ୍ର ଯାତ୍ରାର ପରିସର ବୃଦ୍ଧି ପାଇଲା, ସେତେବେଳେ ପରିବେଶର ଏହି ସୂକ୍ଷ୍ମ ଅନୁଭବ ଏବଂ ପରୋକ୍ଷ ସଙ୍କେତ  ସୀମିତ ହୋଇପଡ଼ିଲା। ଆନ୍ତଃ-ମହାସାଗରୀୟ ଯାତ୍ରାର ଅର୍ଥ ଥିଲା ସ୍ଥଳଭାଗ ନ ଦେଖି ସପ୍ତାହ ସପ୍ତାହ ଧରି ସମୁଦ୍ର ମଧ୍ୟରେ ରହିବା। ଏଠାରେ ପରିଚିତ ଚିହ୍ନ ଅପେକ୍ଷା ପଥ ନିର୍ଣ୍ଣୟ କରିବାର ଗାଣିତିକ ପଦ୍ଧତି ଅତ୍ୟାବଶ୍ୟକ ହୋଇପଡ଼ିଲା। କିନ୍ତୁ ଗଣିତର ପ୍ରୟୋଗ ପୂର୍ବରୁ ଆମକୁ ଏହା ବୁଝିବାକୁ ହେବ ଯେ ମାନଚିତ୍ର ପ୍ରକୃତରେ କିପରି ବିବର୍ତ୍ତିତ ହୋଇଥିଲା।
+
+
+\section{ନୌଚାଳନା ପାଇଁ ବିଶ୍ୱ ମାନଚିତ୍ରର ସୃଷ୍ଟି}
+
+ମାନଚିତ୍ରର ଇତିହାସ ବହୁ ପୁରୁଣା ହେଲେ ମଧ୍ୟ, ଦୀର୍ଘ ସମୟ ପର୍ଯ୍ୟନ୍ତ ଏହାର ନୌଚାଳନା ସହିତ କୌଣସି ସିଧାସଳଖ ସମ୍ପର୍କ ନଥିଲା। ପ୍ରାଥମିକ ସମୟର ମାନଚିତ୍ରଗୁଡ଼ିକ, ଯେପରିକି ବାବିଲୋନୀୟ ମୃଣ୍ମୟ ଫଳକ (Babylonian clay tablets) କିମ୍ବା ମଧ୍ୟଯୁଗୀୟ 'ମାପ୍ପା ମୁଣ୍ଡି' (Mappa Mundi), ବାସ୍ତବିକ ପଥ ପ୍ରଦର୍ଶନ ପାଇଁ ଉଦ୍ଦିଷ୍ଟ ନ ହୋଇ ମୁଖ୍ୟତଃ ପ୍ରତୀକାତ୍ମକ ଓ ସୂଚନାତ୍ମକ ଥିଲେ। ମୌଳିକ ଭାବେ, ସେଗୁଡ଼ିକ କେବଳ ସ୍ଥାନୀୟ ସମ୍ପର୍କକୁ ଦର୍ଶାଉଥିଲେ - ଯେପରିକି ପାହାଡ଼ରୁ ବାହାରୁଥିବା ନଦୀ, ରାସ୍ତା ଦ୍ୱାରା ସଂଯୁକ୍ତ ସହର କିମ୍ବା ଧାର୍ମିକ ସ୍ଥଳ। ଏଥିରେ ଦିଗ ବା ଦୂରତାର ସଠିକତା ଅପେକ୍ଷା ସାଙ୍କେତିକ ସୂଚନାକୁ ଅଧିକ ଗୁରୁତ୍ୱ ଦିଆଯାଉଥିଲା। 
+
+କାଳକ୍ରମେ ମାନଚିତ୍ରଗୁଡ଼ିକ ଅଧିକ ବିସ୍ତୃତ ହେଲେ। ସେତେବେଳେ ମଧ୍ୟ ସେଗୁଡ଼ିକ ମୁଖ୍ୟତଃ ସ୍ଥାନୀୟ ଅଞ୍ଚଳ ମଧ୍ୟରେ ସୀମିତ ଥିଲା: ଯେପରିକି ବନ୍ଦରର ନକ୍ସା, ନଦୀ ଅବବାହିକା (river basin) କିମ୍ବା ସ୍ଥଳପଥ। ସେତେବେଳେ ବିଶ୍ୱସ୍ତରୀୟ ଜ୍ୟାମିତିର ବିଶେଷ ଆବଶ୍ୟକତା ନଥିଲା। ବାରମ୍ବାର ନୌଚାଳନା କରି ନାବିକମାନେ ଏକ ଉପକୂଳର ସଠିକ୍ ମାନଚିତ୍ର ପ୍ରସ୍ତୁତ କରିପାରୁଥିଲେ। ମାତ୍ର ମହାସାଗର ପରି ବିଶାଳ ପରିସର ପାଇଁ ଏତିକି ଜ୍ଞାନ ଯଥେଷ୍ଟ ନଥିଲା।
+
+୧୪୯୨ ମସିହାରେ, ସ୍ପେନ୍‌ର (Spain) ରାଜକୀୟ ଅନୁଦାନରେ ଖ୍ରୀଷ୍ଟୋଫର୍ କଲମ୍ବସ୍ (Christopher Columbus) ଏକ ଦୁଃସାହସିକ ଆବିଷ୍କାର ଅଭିଯାନ ଆରମ୍ଭ କରିଥିଲେ। ପୃଥିବୀର ପରିଧିକୁ ନେଇ ପ୍ରଚଳିତ ବିଭିନ୍ନ ମତବାଦ ମଧ୍ୟରେ କଲମ୍ବସ୍‌ଙ୍କ ଗଣନା ତ୍ରୁଟିପୂର୍ଣ୍ଣ ଥିଲା; ସେ କେବଳ ପୃଥିବୀର ଆକାରକୁ ଛୋଟ ମାପିନଥିଲେ, ବରଂ ଏସିଆର ପରିସରକୁ ମଧ୍ୟ ଅତ୍ୟଧିକ ବଡ଼ ବୋଲି ଅନୁମାନ କରିଥିଲେ। ନିଜର ଏହି ଭୁଲ୍ ଗଣନା ଯୋଗୁଁ, କଲମ୍ବସ୍ ୟୁରୋପରୁ ପଶ୍ଚିମ ଦିଗ ଦେଇ ଏସିଆ ପହଞ୍ଚିବାର ପ୍ରକୃତ ଦୂରତାକୁ ଯଥେଷ୍ଟ କମ୍ କରି ଆକଳନ କରିଥିଲେ। ସେ ବିଶ୍ୱାସ କରୁଥିଲେ ଯେ ଆଟଲାଣ୍ଟିକ୍ ମହାସାଗରରେ ପଶ୍ଚିମାଭିମୁଖୀ ଯାତ୍ରାର ଅଳ୍ପ କିଛି ସପ୍ତାହ ମଧ୍ୟରେ ସେ ସିଧାସଳଖ ଏସିଆର ଉପକୂଳରେ ପହଞ୍ଚିଯିବେ। କୌଣସି ସଠିକ୍ ମାନଚିତ୍ର ବିନା, ସେ କେବଳ କମ୍ପାସ୍ ଏବଂ ଜାହାଜର ଗତି ଓ ଦିଗର ଏକ ଆନୁମାନିକ ହିସାବ (dead reckoning) ରଖି ସୌଭାଗ୍ୟବଶତଃ ଏକ ଭୂଖଣ୍ଡରେ ପହଞ୍ଚିଥିଲେ, ଯାହାକୁ ଆଜି ଆମେ ଆମେରିକା ଭାବେ ଜାଣୁ। କିନ୍ତୁ ମୃତ୍ୟୁ ପର୍ଯ୍ୟନ୍ତ ସେ ଏହି ଭୂଖଣ୍ଡକୁ ଏସିଆ ବୋଲି ଭାବି ଭ୍ରମରେ ରହିଲେ।
+
+ପଞ୍ଚଦଶ ଶତାବ୍ଦୀର ଶେଷ ଭାଗର ଏହି ଅନ୍ୱେଷଣ, ଷୋଡ଼ଶ ଶତାବ୍ଦୀ ବେଳକୁ ଏକ ବିଶାଳ ବାଣିଜ୍ୟିକ ସମ୍ଭାବନାରେ ପରିଣତ ହେଲା। ଆଟଲାଣ୍ଟିକ୍ ମହାସାଗରର ଅଜ୍ଞାତ ଜଳରାଶି ମଧ୍ୟକୁ ପ୍ରବେଶ କରୁଥିବା ୟୁରୋପୀୟ ନାବିକମାନଙ୍କ ନିମନ୍ତେ ପୂର୍ବରୁ ବ୍ୟବହୃତ ଉପକୂଳବର୍ତ୍ତୀ ମାନଚିତ୍ରଗୁଡ଼ିକ ଖୋଲା ସମୁଦ୍ରରେ ନିରର୍ଥକ ପ୍ରମାଣିତ ହେଲା। ସେଠାରେ ହଜାର ହଜାର ମାଇଲ୍ ପର୍ଯ୍ୟନ୍ତ କୌଣସି ସ୍ଥଳଭାଗର ସଙ୍କେତ ନଥିଲା କିମ୍ବା ପଥ ପ୍ରଦର୍ଶନ ପାଇଁ ପରିଚିତ ପକ୍ଷୀଙ୍କ ଦେଖା ମଧ୍ୟ ମିଳୁନଥିଲା। 
+
+ଫଳସ୍ୱରୂପ, 'ଟ୍ରାନ୍ସ-ଆଟଲାଣ୍ଟିକ୍' ଯାତ୍ରାକୁ ନିରାପଦ, ନିର୍ଭରଯୋଗ୍ୟ ଓ ପୁନରାବୃତ୍ତି ଯୋଗ୍ୟ କରିବା ପାଇଁ ମାନଚିତ୍ରର ପରିକଳ୍ପନାକୁ ସ୍ଥାନୀୟ ବର୍ଣ୍ଣନା ପରିସରରୁ ବାହାର କରି ଏକ ଜ୍ୟାମିତି ଆଧାରିତ ବିଶ୍ୱ-ମାନଚିତ୍ରରେ (global map) ରୂପାନ୍ତରିତ କରିବା ଅପରିହାର୍ଯ୍ୟ ହୋଇପଡ଼ିଲା। ନାବିକମାନଙ୍କୁ ଏବେ ଏମିତି ଏକ ମାନଚିତ୍ର ଦରକାର ଥିଲା, ଯେଉଁଠାରେ ପ୍ରତ୍ୟେକ ବିନ୍ଦୁର ଏକ ସୁନିଶ୍ଚିତ ସ୍ଥାନାଙ୍କ ରହିବା ସହ ପ୍ରତ୍ୟେକ ରେଖା ସମୁଦ୍ରର ବାସ୍ତବିକ ଦିଗ ସହିତ ମେଳ ଖାଇବ।
+
+ତେବେ, ଏହି ଗାଣିତିକ ଆବଶ୍ୟକତା ପୂରଣ କରିବାକୁ ହେଲେ ଆମକୁ ସର୍ବପ୍ରଥମେ ପୃଥିବୀର ଗୋଲାକାର ଜ୍ୟାମିତି ଏବଂ ସମତଳ କାଗଜ ମଧ୍ୟରେ ଥିବା ଏକ ମୌଳିକ ଦ୍ୱନ୍ଦ୍ୱକୁ ବୁଝିବାକୁ ହେବ।
+
+\section{ସମାନ ବ୍ୟବଧାନର ଗ୍ରିଡ୍‌ରେ ଜ୍ୟାମିତିକ ବିକୃତି}
+
+
+ଧର, ଆମେ ଏକ ସମତଳ କାଗଜରେ ସମଗ୍ର ପୃଥିବୀର ମାନଚିତ୍ର ଆଙ୍କିବା ପାଇଁ ଅକ୍ଷାଂଶ ଓ ଦ୍ରାଘିମାକୁ ସମାନ ବ୍ୟବଧାନରେ କିଛି ଭୂସମାନ୍ତର (horizontal) ଓ ଭୂଲମ୍ବ (vertical) ରେଖା ଦ୍ୱାରା ଚିହ୍ନିତ କଲୁ (ପ୍ରତିଛବି \ref{fig:uniform_grid_map} ଦେଖ)। 
+\begin{figure}[H]
+    \centering    \includegraphics[width=1.0\linewidth]{world_map_PlateCarree.pdf}
+    \caption{ସମାନ ବ୍ୟବଧାନର ଗ୍ରିଡ୍‌ }
+    \label{fig:uniform_grid_map}
+\end{figure}
+
+ପ୍ରଥମ ଦେଖାରେ ଏହା ଯୁକ୍ତିଯୁକ୍ତ ମନେହୁଏ, କାରଣ ଅକ୍ଷାଂଶ ଓ ଦ୍ରାଘିମା ହେଉଛି କେବଳ କୋଣ (angle) ଏବଂ କୋଣୀୟ ମାପ ସବୁ ସ୍ଥାନରେ ସମାନ ମନେହୁଏ। କିନ୍ତୁ ଏହି ସରଳ ଗ୍ରିଡ୍ ଚିତ୍ରଣ, ବାସ୍ତବିକ ଦୂରତା ଓ ଆକୃତିକୁ ନେଇ କିଛି ଭ୍ରାନ୍ତ ଧାରଣା ସୃଷ୍ଟି କରେ।
+
+ବର୍ତ୍ତମାନ ପୃଥିବୀକୁ $R$ ବ୍ୟାସାର୍ଦ୍ଧ ବିଶିଷ୍ଟ ଏକ ଗୋଲକ ଭାବରେ ବିଚାର କର। ବିଷୁବବୃତ୍ତରୁ ଉତ୍ତରକୁ $\phi$ କୋଣରେ ଥିବା ଏକ ଅକ୍ଷାଂଶ-ବୃତ୍ତର ବ୍ୟାସାର୍ଦ୍ଧ ହେଉଛି, $R \cos \phi$। ତେଣୁ ସେହି ଅକ୍ଷାଂଶ-ବୃତ୍ତର ଲମ୍ବ ହେଉଛି, $2 \pi R \cos \phi $ (ପ୍ରତିଛବି \ref{fig:rad_change} ଦେଖ)।
+
+\begin{figure}
+\centering
+\begin{tikzpicture}[scale=1]
+
+% Parameters
+\def\R{2.5}        % Earth radius
+\def\phi{40}       % Latitude angle (for drawing only)
+
+% Center
+\coordinate (O) at (0,0);
+\coordinate (N) at (0,\R);
+\coordinate (S) at (0,-\R);
+
+\fill (N) circle (1.2pt);
+\fill (S) circle (1.2pt);
+
+% Earth
+\draw[thick] (O) circle (\R);
+\draw[dashed] (N)--(S);
+
+% Equator
+\draw (-\R,0) -- (\R,0);
+\node[below left] at (0,0) {ବିଷୁବବୃତ୍ତ};
+
+% Latitude line
+\draw
+  (0,{\R*sin(\phi)}) --
+  ({\R*cos(\phi)},{\R*sin(\phi)});
+
+% Radius to latitude
+\draw (O) -- ({\R*cos(\phi)},{\R*sin(\phi)});
+
+% Horizontal radius (R cos phi)
+\draw
+  (0,{ \R*sin(\phi) }) -- ({\R*cos(\phi)},{\R*sin(\phi)});
+\node[above] at ({0.4*\R*cos(\phi)},{\R*sin(\phi)})
+  {$R\cos φ$};
+
+% Radius R
+\draw[dashed] (O) -- ({\R*cos(\phi)},{\R*sin(\phi)});
+\node at (1.2,1.2) {$R$};
+
+% Angle phi
+\draw (0,0) ++(0:0.6) arc (0:\phi:0.6);
+\node[right] at (0.5,0.25) {$φ$};
+
+% Poles
+\node[above] at (0,\R) {ଉତ୍ତର ମେରୁ};
+\node[below] at (0,-\R) {ଦକ୍ଷିଣ ମେରୁ};
+
+\end{tikzpicture}
+\caption{ଅକ୍ଷାଂଶ-ବୃତ୍ତର ବ୍ୟାସାର୍ଦ୍ଧ ପରିବର୍ତ୍ତନ}
+\label{fig:rad_change}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{ଅକ୍ଷାଂଶ ($\phi$) } & $\bm{\cos} (\phi)$ & \textbf{ଅକ୍ଷାଂଶ-ବୃତ୍ତର ଲମ୍ବ}\\
+\hline
+$0^\circ$  & $1$ & $6.28 \times R$ \\
+\hline
+$30^\circ$ & $\frac{\sqrt{3}}{2}$  & $5.44 \times R$ \\
+\hline
+$45^\circ$ & $\frac{1}{\sqrt{2}}$ & $4.44 \times R$ \\
+\hline
+$60^\circ$ & $\frac{1}{2}$ & $3.14 \times R$ \\
+\hline
+$90^\circ$ & 0 & $0$ \\
+\hline
+\end{tabular}
+\caption{କିଛି ସାଧାରଣ କୋଣ ପାଇଁ ଅକ୍ଷାଂଶ-ବୃତ୍ତର ଲମ୍ବ}
+\label{tab:cos_val}
+\end{table}
+
+
+ଟେବୁଲ୍‌ \ref{tab:cos_val} ରୁ ସ୍ପଷ୍ଟ ହେଉଛି ଯେ, ପୃଥିବୀର ମେରୁ ଆଡ଼କୁ ଗଲେ ଅକ୍ଷାଂଶ-ବୃତ୍ତଗୁଡ଼ିକର ପରିଧି କ୍ରମଶଃ ହ୍ରାସ ପାଇଥାଏ। ଫଳସ୍ୱରୂପ, ସମାନ ଅକ୍ଷାଂଶରେ ଅବସ୍ଥିତ ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ଦ୍ରାଘିମା-ପାର୍ଥକ୍ୟ (longitude difference) ବିଶିଷ୍ଟ ଦୁଇଟି ସ୍ଥାନର ବାସ୍ତବ ପୂର୍ବ-ପଶ୍ଚିମ ଦୂରତା ମଧ୍ୟ ସେହି ଅନୁପାତରେ ସଙ୍କୁଚିତ ହୋଇଯାଏ। ଉଦାହରଣ ସ୍ୱରୂପ, ବିଷୁବବୃତ୍ତ ଉପରେ ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ଦ୍ରାଘିମା-ପାର୍ଥକ୍ୟ ଥିବା ଦୁଇଟି ବିନ୍ଦୁ ମଧ୍ୟରେ ଯେତିକି ବାସ୍ତବ ଦୂରତା ଥାଏ, $45^{\circ}$ ଅକ୍ଷାଂଶରେ ତାହାର ମାତ୍ର $71 \%$ ହୁଏ (ଯେହେତୁ $\cos 45^{\circ} \approx 0.71$)। କିନ୍ତୁ ଆମ ସମତଳ ଗ୍ରିଡ୍‌ରେ ଏହି ଦୂରତାକୁ ସବୁ ସ୍ଥାନରେ ସମାନ ଦେଖାଯାଉଥିବାରୁ, ବାସ୍ତବିକତା ଏବଂ ମାନଚିତ୍ର ମଧ୍ୟରେ ଏକ ବଡ଼ ଧରଣର ଅସଙ୍ଗତି ସୃଷ୍ଟି ହୁଏ।
+
+ଏହାକୁ ବୁଝିବା ପାଇଁ କଳ୍ପନା କର ଯେ ତୁମେ ଅକ୍ଷାଂଶ $\phi$ ରେ ପୃଥିବୀର ଏକ ଅତ୍ୟଣୁ (infinitesimal) ଅଞ୍ଚଳକୁ ବଡ଼ କରି ଦେଖୁଛ, ଯାହାର ବିସ୍ତାର ହେଉଛି Δϕ ଅକ୍ଷାଂଶ-ପାର୍ଥକ୍ୟ ଏବଂ Δλ ଦ୍ରାଘିମା-ପାର୍ଥକ୍ୟ (ଏଠାରେ ରେଡିଆନ୍ ଏକକ ବ୍ୟବହୃତ)। ତେବେ ଗୋଲକ ଉପରେ ଏହାର ଉତ୍ତର-ଦକ୍ଷିଣ ପାର୍ଶ୍ୱର ପ୍ରକୃତ ଦୂରତା $R \Delta \phi$ ହୋଇଥିବା ବେଳେ ପୂର୍ବ-ପଶ୍ଚିମ ପାର୍ଶ୍ୱର ପ୍ରକୃତ ଦୂରତା ହେଉଛି $R \cos \phi \Delta \lambda$ (ପ୍ରତିଛବି \ref{fig:dist_change} ଦେଖ)। 
+
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[scale=1]
+
+\begin{scope}
+\node at (-2,2.3) {\textbf{Earth}};
+\coordinate (O) at (0,0);
+\draw[thick] (O) ++(20:2.2)
+      arc (20:160:2.2);
+% Latitude line
+\draw[dashed] (-1.8,1.0) -- (1.8,1.0);
+\node[left] at (-2,1.0) {$\phi$};
+
+% Local patch
+\draw[fill=magHighlight!40] (-0.6,0.8) rectangle (0.6,1.3);
+
+% North–South arrow
+\draw[<->] (-.8,0.65) -- (-.8,1.5);
+\node[left] at (-.8,.8) {$R\; \Delta \phi$};
+
+\draw[<->] (.8,0.65) -- (.8,1.5);
+\node[right] at (.8,.8) {N-S};
+
+\draw[<->] (-0.6,0.5) -- (0.6,0.5);
+\node[below] at (0,0.5) {$R\cos\phi \; \Delta \lambda$};
+
+\draw[<->] (-0.6,1.5) -- (0.6,1.5);
+\node[above] at (0,1.5) {E-W};
+
+\end{scope}
+
+\begin{scope}[yshift=-3cm]
+
+\node at (-2,2.5) {\textbf{Map}};
+
+\draw[thick] (-2.2,.75) -- (-2.2,2.2)--(2.2,2.2) -- (2.2,.75);
+
+% Latitude line
+\draw[dashed] (-2.2,1.0) -- (2.2,1.0);
+\node[left] at (-2.2,1.0) {$\phi$};
+
+% Distorted patch
+\draw[fill=magHighlight!50] (-.75,.8) rectangle (.75,1.3);
+
+% North–South arrow
+\draw[<->] (-.95,0.65) -- (-.95,1.5);
+\node[left] at (-.95,.8) {$\Delta \phi$};
+
+\draw[<->] (.95,0.65) -- (.95,1.5);
+\node[right] at (.95,.8) {N-S};
+
+\draw[<->] (-0.75,0.5) -- (0.75,0.5);
+\node[below] at (0,0.5) {$\Delta \lambda$};
+
+\draw[<->] (-0.75,1.5) -- (0.75,1.5);
+\node[above] at (0,1.5) {E-W};
+
+\end{scope}
+
+\end{tikzpicture}
+\caption{ମାନଚିତ୍ରରେ ପୂର୍ବ-ପଶ୍ଚିମ ଦୂରତାର ପ୍ରସାରଣ}
+\label{fig:dist_change}
+\end{figure}
+
+ଆମ ମାନଚିତ୍ରରେ ଆୟତକ୍ଷେତ୍ରର ପାର୍ଶ୍ୱଗୁଡ଼ିକ $\Delta \phi$ ଏବଂ $\Delta \lambda$ ସହିତ ସମାନୁପାତିକ ଅଟେ। ଫଳସ୍ୱରୂପ, ଭୂପୃଷ୍ଠର ପ୍ରକୃତ ଦୂରତା ଅନୁପାତ ତୁଳନାରେ ଏହି ଆୟତକ୍ଷେତ୍ରଟି ମାନଚିତ୍ରରେ ଭୂସମାନ୍ତର ଭାବେ $\frac{1}{\cos \phi} = \sec \phi$ ଗୁଣ ପ୍ରସାରିତ ହୋଇ ଦେଖାଯାଏ।
+
+
+
+ଏହି ଅସମାନ ପ୍ରସାରଣ ଯୋଗୁଁ ମାନଚିତ୍ରର ଉପଯୋଗିତା କ୍ଷେତ୍ରରେ କିଛି ପ୍ରତିବନ୍ଧକ ସୃଷ୍ଟି ହୁଏ। ଯଦି ପୃଥିବୀ ପୃଷ୍ଠରେ ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ପଥ ଉତ୍ତର ଦିଗ ସହିତ $\theta$ କୋଣ ସୃଷ୍ଟି କରେ, ତେବେ ଆମ ମାନଚିତ୍ରରେ ସେହି ପଥଟି ଏକ ଭିନ୍ନ କୋଣ $\theta '$ ସୃଷ୍ଟି କରିବ। ଏହି ଦୁଇ କୋଣ ମଧ୍ୟରେ ସମ୍ପର୍କ ହେଉଛି, 
+\begin{equation}
+\label{eqn:non_conform}
+\tan \theta '= \sec \phi  \tan \theta \quad \text{।} 
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}
+\begin{scope}
+\coordinate (P) at (0,0);
+\fill (P) circle (2pt) node[left] {$P$};
+% North direction
+\draw[thick,->] (P) -- (0,1);
+\node[above] at (0,1) {$N$};
+
+% Arbitrary direction
+\draw[thick,->] (P) -- (1.3,1);
+\node[above] at (1.2,1) {$D$};
+
+\draw[thick,dashed] (0,1) -- (1.2,1);
+
+% Angle marking
+\draw (0,0) ++(90:0.5) arc (90:35:0.5);
+\node[above] at (0.35,0.4) {$\theta$};
+
+\draw[<->] (-.5,0) -- (-.5,1);
+\node[left] at (-.5,.5) {$N-S$};
+
+\draw[<->] (0,-.5) -- (1.3,-0.5);
+\node[below] at (.65,-0.5) {$R\cos\phi \; \Delta \lambda$};
+\end{scope}
+
+\begin{scope}[xshift = 2.5cm]
+\coordinate (P) at (0,0);
+\fill (P) circle (2pt) node[left] {$P$};
+% North direction
+\draw[thick,->] (P) -- (0,1);
+\node[above] at (0,1) {$N$};
+
+% Arbitrary direction
+\draw[thick,->] (P) -- (1.5,1);
+\node[above] at (1.4,1) {$D'$};
+
+\draw[thick,dashed] (0,1) -- (1.5,1);
+
+% Angle marking
+\draw (0,0) ++(90:0.5) arc (90:35:0.5);
+\node[above] at (0.35,0.4) {$\theta'$};
+
+\draw[<->] (0,-.5) -- (1.5,-0.5);
+\node[below] at (.65,-0.5) {$R \; \Delta \lambda$};
+\end{scope}
+\end{tikzpicture}
+    \caption{ମାନଚିତ୍ରରେ ଅନୁକୋଣତାର କ୍ଷୟ}
+    \label{fig:non_conform}
+\end{figure}
+
+ଏଠାରେ ଉଲ୍ଲେଖଯୋଗ୍ୟ ଯେ, ଯଦିଓ ଏହି ମାନଚିତ୍ରରେ ଯେକୌଣସି ଦୁଇଟି ରେଖା ମଧ୍ୟରେ ଥିବା କୋଣର ବିକୃତି ଘଟିଥାଏ, ଏହି ସୂତ୍ରଟି କେବଳ ଉତ୍ତର ଦିଗ ସହିତ ସମ୍ପର୍କିତ କୋଣର ପରିବର୍ତ୍ତନକୁ ପ୍ରକାଶ କରେ।
+
+
+\begin{artprobox}
+ପ୍ରତିଛବି \ref{fig:non_conform} ସାହାଯ୍ୟରେ ସମୀକରଣ \ref{eqn:non_conform} କୁ ପ୍ରମାଣ କର।
+\end{artprobox}
+
+ବିଷୁବବୃତ୍ତ ($\phi = 0^{\circ}$, $\cos 0^{\circ} = 1$) ବ୍ୟତୀତ ଅନ୍ୟ ସବୁ ସ୍ଥାନରେ କୋଣଗୁଡ଼ିକରେ ଏହି ପରିବର୍ତ୍ତନ ଘଟିଥାଏ। ଆମ ମାନଚିତ୍ରର ଗ୍ରିଡ୍ ଦେଖିବାକୁ ପରିଷ୍କାର ମନେହୁଏ ସତ, କିନ୍ତୁ ଏହାର ଅନୁକୋଣତା (conformality) ନ ଥାଏ - ଅର୍ଥାତ୍ ମାନଚିତ୍ରରେ ଦର୍ଶାଯାଇଥିବା ଦୁଇଟି ରେଖା ମଧ୍ୟରେ ଥିବା କୋଣ ପ୍ରାୟତଃ ବାସ୍ତବିକ କୋଣ ସହ ସମାନ ରହେ ନାହିଁ।
+
+\begin{transtable} 
+ଗୋଲକ & sphere & ଅତ୍ୟଣୁ & infinitesimal\\
+ବିକୃତି & distortion & ପରିଧି & circumference \\
+ବ୍ୟାସାର୍ଦ୍ଧ & radius & ବର୍ଗକ୍ଷେତ୍ର & square \\
+ବୃତ୍ତ & circle & ଆୟତକ୍ଷେତ୍ର & rectangle \\
+ଉପବୃତ୍ତ & ellipse  & ଅନୁକୋଣତା & conformality
+\end{transtable}
+
+କୋଣଗୁଡ଼ିକୁ ଅକ୍ଷୁଣ୍ଣ ରଖିବା ଏବଂ ଅତ୍ୟଣୁ ସ୍ତରର ଆକୃତିଗୁଡ଼ିକୁ ବଜାୟ ରଖିବା\textemdash ଏ ଉଭୟ ଓତପ୍ରୋତ ଭାବେ ଜଡ଼ିତ। ଯଦି ମାନଚିତ୍ରରେ ପରସ୍ପରକୁ ଛେଦ କରୁଥିବା ରେଖାଗୁଡ଼ିକ ମଧ୍ୟରେ ଥିବା କୋଣ ଅପରିବର୍ତ୍ତିତ ରହେ, ତେବେ ପ୍ରତ୍ୟେକ ଅତ୍ୟଣୁ ସ୍ତରର ଆକୃତି ଏକ ସମାନୁପାତିକ ପରିମାପରେ ବଜାୟ ରହିଥାଏ। ଏହାର ବିପରୀତ ପକ୍ଷରେ, ଯଦି ଅନୁକୋଣତା (conformality) ବଜାୟ ନରହେ, ତେବେ ଅତ୍ୟଣୁ ସ୍ତରରେ ବାସ୍ତବିକ ଆକୃତିଗୁଡ଼ିକ ବିକୃତ ହୋଇଯାଏ।
+
+ଏହାକୁ ଅଧିକ ସ୍ପଷ୍ଟ ଭାବେ କହିଲେ: ଏକ ଉପାଦେୟ ମାନଚିତ୍ରରେ ଛୋଟ ବର୍ଗକ୍ଷେତ୍ରଗୁଡ଼ିକ (square) ଆକାରରେ ବଡ଼ ବା ଛୋଟ ହୋଇପାରନ୍ତି, କିନ୍ତୁ ସେଗୁଡ଼ିକ ପ୍ରସାରିତ ହୋଇ ଆୟତକ୍ଷେତ୍ର (rectangle) ରେ ପରିଣତ ନ ହୋଇ ବର୍ଗକ୍ଷେତ୍ର ହୋଇ ହିଁ ରହନ୍ତି। ସେହିପରି, ଛୋଟ ବୃତ୍ତଗୁଡ଼ିକ (circle) ବିକୃତ ହୋଇ ଉପବୃତ୍ତର (ellipse) ରୂପ ନେବା ପରିବର୍ତ୍ତେ ନିଜର ବୃତ୍ତାକାର ବଜାୟ ରଖନ୍ତି।
+
+ଆମର ଏହି ସରଳ ଗ୍ରିଡ୍‌ରେ ଅନୁକୋଣତା ନଷ୍ଟ ହେଉଥିବାରୁ, ଏହା କେବଳ ଦୂରତାକୁ ନୁହେଁ, ବରଂ ସ୍ଥାନୀୟ ସ୍ତରରେ ମାନଚିତ୍ରର ପ୍ରତିଟି ଆକୃତିକୁ ମଧ୍ୟ ବିଗାଡ଼ି ଦିଏ।
+
+\section{ମର୍କେଟର୍‌ଙ୍କ ଦୃଷ୍ଟିକୋଣ}
+
+ଦ୍ୱାଦଶ-ତ୍ରୟୋଦଶ ଶତାବ୍ଦୀ ବେଳକୁ ସାମୁଦ୍ରିକ ଯାତ୍ରାରେ ଚୁମ୍ବକୀୟ କମ୍ପାସର (magnetic compass) ବ୍ୟବହାର ନାବିକମାନଙ୍କୁ ଏକ ନୂତନ ସାମର୍ଥ୍ୟ ପ୍ରଦାନ କଲା। ଆକାଶ ମେଘାଚ୍ଛନ୍ନ ହେଉ କିମ୍ବା ଜାହାଜ କୂଳରୁ ବହୁ ଦୂରକୁ ଚାଲିଯାଉ—ଉତ୍ତର ଦିଗର ଏହି ଅଚ୍ୟୁତ ସୂଚନା ନାବିକମାନଙ୍କୁ ନିଜ ଯାତ୍ରାପଥ ସମ୍ପର୍କରେ ଏକ ସ୍ପଷ୍ଟ ଧାରଣା ଦେଇପାରିଲା।
+
+ସେ ସମୟରେ ନାବିକମାନେ ମୁଖ୍ୟତଃ 'ଡେଡ୍ ରେକନିଂ' (dead reckoning) ପଦ୍ଧତି ଉପରେ ନିର୍ଭର କରୁଥିଲେ। ପ୍ରତି ମୁହୂର୍ତ୍ତରେ ନିଜର ସଠିକ୍ ଭୌଗୋଳିକ ଅବସ୍ଥିତି ଗଣନା କରିବା ପରିବର୍ତ୍ତେ, ସେମାନେ କେବଳ କମ୍ପାସର ଦିଗକୁ ଅକ୍ଷୁଣ୍ଣ ରଖିବା ଉପରେ ଗୁରୁତ୍ୱ ଦେଉଥିଲେ। ଯାତ୍ରା ଆରମ୍ଭ କରିବା ପୂର୍ବରୁ ସାମୁଦ୍ରିକ ମାନଚିତ୍ର ବା ନିର୍ଦ୍ଦେଶାବଳୀ ସହାୟତାରେ ଦୁଇଟି ବନ୍ଦର ମଧ୍ୟରେ ଏକ ସ୍ଥିର କୋଣ (constant bearing) ନିର୍ଦ୍ଧାରଣ କରାଯାଉଥିଲା ଏବଂ ସେହି ଅନୁସାରେ ଜାହାଜ ଚଲାଯାଉଥିଲା।
+
+ତେବେ ଏଠାରେ ଏକ ଗାଣିତିକ ଜଟିଳତା ଥିଲା। ଯଦି ଏକ ଜାହାଜ କମ୍ପାସର କଣ୍ଟା ସହିତ ଏକ ସ୍ଥିର କୋଣ ବଜାୟ ରଖି ଅଗ୍ରସର ହୁଏ, ତେବେ ତାହା ପୃଥିବୀ ପୃଷ୍ଠରେ ଏକ କୁଣ୍ଡଳୀ (spiral) ସଦୃଶ ପଥ ଅନୁସରଣ କରେ (ପ୍ରତିଛବି \ref{fig:straight_vs_rhumb} ଦେଖ) । ଏହି ବକ୍ର ପଥକୁ 'ରମ୍ବ ଲାଇନ' (Rhumb line) ବା 'ଲକ୍ସୋଡ୍ରୋମ୍' (Loxodrome) କୁହାଯାଏ, ଯାହା ପ୍ରତ୍ୟେକ ଦ୍ରାଘିମା ରେଖାକୁ ଏକ ସମାନ କୋଣରେ ଛେଦ କରିଥାଏ। ସେ ସମୟର ପାରମ୍ପରିକ ସମତଳ ମାନଚିତ୍ରଗୁଡ଼ିକରେ ଏହି ବକ୍ର ଗତିପଥକୁ ସଠିକ୍ ଭାବେ ଚିତ୍ରଣ କରିବା କଷ୍ଟକର ଥିଲା।
+
+ଷୋଡ଼ଶ ଶତାବ୍ଦୀର ବିଶିଷ୍ଟ ମାନଚିତ୍ରକାର ଜେରାର୍ଡସ୍ ମର୍କେଟର୍ (Gerardus Mercator) ଏହି ସମସ୍ୟାକୁ 'ଯାତ୍ରା-ପୂର୍ବ ଯୋଜନା' ଦୃଷ୍ଟିକୋଣରୁ ବିଚାର କଲେ। ୧୫୬୯ ମସିହାରେ ସେ ଏକ ଅଭିନବ ‘ମାନଚିତ୍ର ଅଭିକ୍ଷେପ’ (map projection) ଉଦ୍ଭାବନ କଲେ, ଯାହାର ମୁଖ୍ୟ ଲକ୍ଷ୍ୟ ଥିଲା ମାନଚିତ୍ର ଓ କମ୍ପାସ ମଧ୍ୟରେ ଥିବା ଏହି ଗାଣିତିକ ଅସଙ୍ଗତିକୁ ଦୂର କରିବା।
+
+ମର୍କେଟର୍ ଚାହୁଁଥିଲେ ଯେ କମ୍ପାସର ସ୍ଥିର ଦିଗଗୁଡ଼ିକ ମାନଚିତ୍ରରେ ବକ୍ର ରେଖା ପରିବର୍ତ୍ତେ ସରଳ ରେଖା ଭାବରେ ଦେଖାଯାଉ। ଏହାଦ୍ୱାରା ଜଣେ ନାବିକ କେବଳ ଏକ ମାପକାଠି (ruler) ସାହାଯ୍ୟରେ ଦୁଇଟି ବିନ୍ଦୁ ମଧ୍ୟରେ ସରଳ ରେଖା ଟାଣି, ଏକ କୋଣମାପକ (protractor) ସାହାଯ୍ୟରେ ଉତ୍ତର ଦିଗ ସହିତ ଏହାର କୋଣ ମାପି, ନିଜର ପଥ ନିରୂପଣ କରିପାରିବେ ଏବଂ ଯାତ୍ରା ସମୟରେ କୌଣସି ଜଟିଳ ଗଣନା ନକରି ସେହି ସ୍ଥିର ଦିଗରେ ଗତି କରି ଗନ୍ତବ୍ୟ ସ୍ଥଳରେ ପହଞ୍ଚି ପାରିବେ।
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        % 1. Place the image as a node
+        \node[inner sep=0pt, anchor=south west] (map) at (0,0) 
+            {\includegraphics[width=1\linewidth]{rhumb_lines_PlateCarree.pdf}};
+
+            \node[below, font=\odiafont] at (3.8, 2.9) {ରମ୍ବ ଲାଇନ};
+
+            \node[font=\odiafont] at (5.5, 3.25) {\textmb{ଆଫ୍ରିକା}};
+
+            \node[font=\odiafont] at (2.22, 1.9) {\textmb{ଦକ୍ଷିଣ}};   
+            \node[font=\odiafont] at (2.22, 1.5) {\textmb{ଆମେରିକା}}; 
+
+    \end{tikzpicture}
+    \caption{ଆମ ମାନଚିତ୍ରରେ ରମ୍ବ ଲାଇନ ବନାମ ସରଳ ରେଖା}
+    \label{fig:straight_vs_rhumb}
+\end{figure}
+
+\begin{questionbox}
+କିନ୍ତୁ ମର୍କେଟର୍ ଏହି ଅସମ୍ଭବକୁ ସମ୍ଭବ କଲେ କିପରି? କେଉଁ ଗାଣିତିକ ଯାଦୁ ବଳରେ ସେ ମାନଚିତ୍ରକୁ ଏପରି ଭାବେ ବଦଳାଇଲେ, ଯାହା ଫଳରେ ବକ୍ର ପଥଗୁଡ଼ିକ ସରଳ ରେଖାରେ ପରିଣତ ହୋଇଗଲେ?
+\end{questionbox}
+
+ଏହି ଜ୍ୟାମିତିକ ରହସ୍ୟ ଏବଂ ମର୍କେଟର୍ ମାନଚିତ୍ରର ଗାଣିତିକ ସୂତ୍ର ଜାଣିବା ପାଇଁ ପଢ଼ନ୍ତୁ ଏହି ପ୍ରବନ୍ଧର ପରବର୍ତ୍ତୀ ଭାଗ (ଆସନ୍ତା ମାର୍ଚ୍ଚ ୨୦୨୬ ସଂଖ୍ୟାରେ ପ୍ରକାଶ ପାଇବ)।
+
+
+\begin{transtable}
+ଅଭିକ୍ଷେପ & projection & ମାପକାଠି & ruler \\
+ସରଳ ରେଖା & straight line  & କୋଣମାପକ & protractor \\
+ବକ୍ର ରେଖା & curve &  କୁଣ୍ଡଳୀ & spiral
+\end{transtable}
+
+
+{\small
+\vskip 0.05in
+\affiliation{Assistant Professor, Statistics \& Mathematics Unit, Indian Statistical Institute, Bangalore}
+\email{soumyashant@leelavati.in}
+}
+
+\vskip 0.2in
+
+\begin{leelabox}[leelaAccent, title=Kaprekar's Curious Procedure]
+\noindent
+Begin with any four-digit number whose digits are not all equal.
+
+\medskip
+Rearrange its digits to form the largest possible number and the smallest possible number, and subtract the smaller from the larger.
+
+\medskip
+Apply the same procedure repeatedly to the result you obtain.
+
+\medskip
+No matter which number you start with, something unexpected happens in the end.
+Try to discover what it is.
+
+\medskip 
+This is called \textsb{Kaprekar's routine}, named after Dattatreya Ramchandra Kaprekar (ଦତ୍ତାତ୍ରେୟ ରାମଚନ୍ଦ୍ର କାପ୍ରେକର). Despite having no formal postgraduate training and working as a schoolteacher, he published extensively and became well known in recreational mathematics circles.
+\end{leelabox}
+
+
+\end{document}

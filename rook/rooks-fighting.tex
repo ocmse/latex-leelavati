@@ -1,0 +1,323 @@
+% !TEX TS-program = xelatex
+\documentclass{../leelavati}
+
+
+\begin{document}
+
+\selectlanguage{english}
+\setstretch{1.1}
+
+\title{\LARGE A Duel of the Rooks \vskip 0.04in \large ଶତରଞ୍ଜ ପାଲିରେ ନୌକାଙ୍କ ମଧ୍ୟରେ ଦ୍ୱନ୍ଦ୍ୱ}
+\author{\AuthorDual{ହିମାଳୟ ସେନାପତି}{Himalaya Senapati}}
+\date{}
+\maketitle
+
+\setstretch{1.2}
+
+\begin{abstract}
+ପ୍ରଫେସର ରଘୁନାଥ ତାଙ୍କ ଛାତ୍ରୀ ମୀରାଙ୍କ ସମ୍ମୁଖରେ ଚେସ୍ ଯୁଦ୍ଧର ଏକ ଅଦ୍ଭୁତ ଆହ୍ୱାନ ରଖିଲେ। ଏହା ଥିଲା ଦୁଇଟି ନୌକା (rook) ମଧ୍ୟରେ ଏମିତି ଏକ ଲଢ଼େଇ, ଯେଉଁଠାରେ ବ୍ୟବହାର ହୋଇଥିବା ପ୍ରତ୍ୟେକ କୋଠି ଆଉ ଦ୍ୱିତୀୟଥର ବ୍ୟବହାର ହୋଇପାରିବ ନାହିଁ। ପ୍ରତିଟି ପଦକ୍ଷେପ ସହିତ ଏହି $8 \times 8$ ରଣଭୂମି ସଂକୁଚିତ ହେଉଥିବା ବେଳେ, ଜାଗା ଶେଷ ହେବା ପୂର୍ବରୁ ମୀରାଙ୍କୁ ତାଙ୍କ ବିପକ୍ଷ ଖେଳାଳିଙ୍କୁ କୋଣଠେସା କରିବାର କୌଶଳ ବାହାର କରିବାକୁ ହେବ।
+\end{abstract}
+
+\setstretch{1.1}
+
+The ceiling fan hummed lazily, churning the heavy afternoon heat. Golden sunlight spilled across the wooden chessboard, illuminating the dust motes dancing between Professor Raghunatha and his student Meera. Raghunatha was a man of dry wit and impossible puzzles; and Meera had begun to wonder whether his true art lay not in teaching, but in leaving her delightfully - and deliberately - confused. 
+
+It was the final period of the day; most students had already fled, their distant laughter and the rhythmic thwack of cricket balls echoing through the corridor; but inside the room, the only sound was the sharp click of a wooden rook meeting the board.
+
+\begin{funfact}[From Chaturanga to Chess !]
+About 1,500 years ago, a game called \textit{Chaturanga}, Sanskrit for "the four divisions of the army", was played in ancient India. Its pieces represented infantry, cavalry, elephants and chariots, ancestors of today’s pawns, knights, bishops and rooks. As the game travelled westward to Persia (becoming \textit{Shatranj}), and then onward through the Arab world into Europe, its rules and pieces slowly changed, giving birth to modern chess. Eastward, Chaturanga also inspired Shogi, Xiangqi, Makruk and Sittuyin across Asia.
+\end{funfact}
+
+\section{The Riddle}
+
+Professor Raghunatha leaned back, his eyes twinkling with a challenge. "Just two rooks on the battleground. I am here at \fixedtt{a1} making the first move", he tapped the white piece looking at Meera, "and you are there at \fixedtt{h8}, each of us trying to capture the other." (Fig.~\ref{f:game-begin}). 
+
+Meera studied the nearly empty $8 \times 8$ board and frowned. "But how can this game ever progress? I will never move into your row or column – otherwise you would capture my rook. And you will never move into mine. We will just keep dodging each other forever, sir."
+
+"Exactly! Good observation," Raghunatha said, his smile widening. "So, let's make the game a bit more interesting. Once a rook visits a square, that square is out of play for both the rooks."
+
+Meera stared at the board. "So they can move like normal rooks, but cannot revisit a square?" She paused. "But a rook can move into a used square if it is capturing the other rook, right?" Raghunatha nodded.
+
+
+
+She leaned closer. “What happens if a player traps their own rook and has no legal move – even though unused squares remain on the board?”
+“That player loses,” Raghunatha replied, returning his gaze to the board.
+
+Meera's brow furrowed. "But if we move perfectly, won't we keep avoiding each other until every cell is exhausted? That sounds like a draw." The professor smiled and tapped the board lightly. “It certainly looks that way. The real question is whether perfect play truly leads to a draw – or whether one of us can force a win.”
+\vspace{-.2cm}
+\begin{tcolorbox}[
+  colback=white,
+  colframe=black,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=2pt,
+  right=2pt,
+  top=1.5pt,
+  bottom=1.5pt
+]
+
+\textsb{ପ୍ରାରମ୍ଭ:} ଧଳା ନୌକା \texttt{a1} ଏବଂ କଳା ନୌକା \texttt{h8} ରୁ ଖେଳ ଆରମ୍ଭ କରିବେ। ଧଳା ପ୍ରଥମ ଚାଲ ଦେବ। 
+
+\textsb{ଗତିବିଧି:} ସାଧାରଣ ନୌକା ପରି (ଭୂସମାନ୍ତର କିମ୍ବା ଭୂଲମ୍ବ)।
+
+\textsb{ପ୍ରତିବନ୍ଧକ:} ଥରେ ଗୋଟିଏ ନୌକା କୌଣସି କୋଠିକୁ ଯିବା ପରେ, ସେହି କୋଠି ସ୍ଥାୟୀ ଭାବରେ ଉଭୟ ପକ୍ଷ ପାଇଁ ବ୍ୟବହାର ଅଯୋଗ୍ୟ ହୋଇଯାଏ। 
+
+\textsb{ବିଜୟ ଲକ୍ଷ୍ୟ:} ଯଦି କୌଣସି ଖେଳାଳି ବିପକ୍ଷ ନୌକା (rook) ଦ୍ବାରା କବ୍‌ଜା ହୁଅନ୍ତି ବା ନିଜର ନୌକା ପାଖରେ ବୈଧ ଗତି ନଥାଏ – ଯଦ୍ୟପି ବୋର୍ଡ୍‌ରେ ଅନ୍ୟ ବୈଧ ଖାଲି କୋଠି ରହିଥାଏ – ତେବେ ସେ ପରାଜିତ ହେବେ। 
+
+\textsb{ବରାବର:} ଯଦି ସମସ୍ତ କୋଠି ବ୍ୟବହୃତ ହୋଇଯାଏ, ତେବେ ଖେଳଟି ବରାବର ହେବ।
+
+\end{tcolorbox}
+
+\vspace{-.5cm}
+\begin{figure}[ht]
+\centering
+\XeTeXinterchartokenstate=0
+\setchessboard{showmover=false}
+%\newgame
+\chessboard[smallboard,addwhite={Ra1}, addblack={Rh8},pgfstyle=text,
+    text={\color{black}\textsf{\normalsize h2}}, markfield=h2, text=\textsf{\normalsize d5},
+    markfield=d5, text=\textsf{\normalsize b3},
+    markfield=b3]
+\vspace{-6pt}
+\caption{}
+\label{f:game-begin}
+\end{figure}
+
+\section{The Miniature Trial}
+
+Meera studied the board in silence. The rook moved only horizontally or vertically, but could travel any number of squares leaping across the board in a single move (Fig.~\ref{f:rook-moves}). But as she stared at the sixty-four squares, those familiar rules felt strangely unfamiliar, more like a riddle than a game.
+
+\begin{figure}[ht]
+\centering
+\captionsetup[subfigure]{skip=-3pt}
+% Left large image
+\begin{subfigure}{0.23\textwidth}
+\centering
+\XeTeXinterchartokenstate=0
+\setchessboard{showmover=false}
+\chessboard[
+  tinyboard, psskak, psset, pgfstyle=border,
+  color=magHighlight, padding=0.3ex,
+  linewidth=0.1ex, maxfield=h8,
+  addwhite={Ra1}, pgfstyle=straightmove,
+  arrow=to, linewidth=0.1em,
+  markmove={a1-a4}, linewidth=.1em,
+  markmove={a4-c4}, linewidth=.1em,
+  markmove={c4-c6}, linewidth=.1em,
+  markmove={c6-f6},color=black,
+  pgfstyle=straightmove, arrow=to, linewidth=0.08em,
+  markmove={a1-g1}, linewidth=.08em,
+  markmove={g1-g7}, linewidth=.08em,
+  markmove={g7-d7}, linewidth=.08em,
+  markmove={d7-d3}
+]
+\caption{}
+\label{f:rook-moves}
+\end{subfigure}
+\hfill
+% Right column (two stacked images)
+\begin{subfigure}{0.24\textwidth}
+\centering
+\begin{subfigure}{\linewidth}
+\centering
+\XeTeXinterchartokenstate=0
+\setchessboard{showmover=false}
+\chessboard[psskak,psset,pgfstyle=border,
+  color=magHighlight, padding=0.3ex,
+  linewidth=0.1ex, maxfield=b2,
+  addwhite={Ra1}, addblack={Rb2},
+  pgfstyle=straightmove,
+  arrow=to, linewidth=0.1em,
+  markmove={a1-a2}, linewidth=.1em, 
+  color=black,
+  markmove={b2-a2}
+]
+%\caption{A small $2\times2$ example.}
+\end{subfigure}
+\caption{}
+\label{f:meera-thinking}
+\end{subfigure}
+\vspace{-6pt}
+\caption{}
+\label{f:rook-moves-meera-thinking}
+\end{figure}
+
+Meera decided to retreat from the daunting $8 \times 8$ expanse and start small, focusing on a miniature $2 \times 2$ chessboard (Fig.~\ref{f:meera-thinking}). She placed the white rook at \fixedtt{a1} and her black rook at \fixedtt{b2}. In this tiny arena, whether the white rook moved vertically to \fixedtt{a2} or horizontally to \fixedtt{b1}, it landed directly in Meera's sights. A single move, a single capture, and the game was over. On this board, victory was inevitable.
+
+However, Meera also noticed something else. Capture was not the only outcome available to her.  If the white rook moved to \fixedtt{a2} (or \fixedtt{b1}), Meera could choose to move to \fixedtt{b1} (or \fixedtt{a2}) and end the game in a merciful stalemate. %Either way, Meera did not lose.
+
+If the solution was a foregone conclusion on a $2 \times 2$ board, perhaps there was a similar trick hidden inside the larger $8 \times 8$ battlefield. Professor Raghunatha would not have offered the puzzle without a reason.
+
+\section{The Mirroring Strategy}
+Meera's initial instinct was born of caution. On a shrinking board, direct confrontation felt risky, so she fell back on a familiar beginner's reflex: imitation. By mirroring her opponent's moves, she hoped to stay out of reach, simply to postpone danger. That instinct suggested an obvious escape rule.
+
+\textbf{Strategy 1 (Central pairing):} Keep the two rooks on squares that are opposite with respect to the centre of the board.
+
+At every step, Black moves so that her position is centrally opposite to that of White’s. In other words, if White moves up, Black moves down by the same amount; if White moves right, Black moves left by the same amount, and so on.
+
+\begin{artprobox}
+On a $8 \times 8$ board, following strategy $1$, if the position of Black is \fixedtt{f6} at a certain step, deduce the position of White at that time.
+\end{artprobox}
+
+But, a little thought showed her that this strategy was misguided. On a $2 \times 2$ board it leads immediately to a stalemate. However, on a $3 \times 3$ board, the strategy fails. If White’s first move is to \fixedtt{a2}, Strategy $1$ sends Black to \fixedtt{c2}, directly into White’s line of attack as seen in Fig. (\ref{fig:threeboard-center-reflection}), and the evasion fails. Strategy 1, while natural, clearly cannot work in general.
+
+\begin{figure}
+    \centering
+    \captionsetup[subfigure]{skip=-4pt}
+\begin{subfigure}{.45\linewidth}
+\centering
+\XeTeXinterchartokenstate=0
+\setchessboard{showmover=false}
+\chessboard[psskak,psset,pgfstyle=border,
+  color=magHighlight, padding=0.3ex,
+  linewidth=0.1ex, maxfield=c3,
+  addwhite={Ra1}, addblack={Rc3},
+  pgfstyle=straightmove,
+  arrow=to, linewidth=0.08em,
+  markmove={c3-c2}, 
+  color=black,linewidth=.08em,
+  markmove={a1-a2}, markmove={a2-c2}, 
+  ]
+\caption{}
+\label{fig:threeboard-center-reflection}
+\end{subfigure}
+\begin{subfigure}{.45\linewidth}
+\centering
+\XeTeXinterchartokenstate=0
+\begin{tikzpicture}
+\setchessboard{showmover=false}
+\node (board){\chessboard[psskak,psset,pgfstyle=border,
+  color=magHighlight, padding=0.3ex,
+  linewidth=0.1ex, maxfield=c3,
+  addwhite={Ra1}, addblack={Rc3},
+  pgfstyle=straightmove,
+  arrow=to, linewidth=0.08em,
+  markmove={a1-a2}, markmove={a2-c2}, markmove={c2-c1},
+  color=black,linewidth=.08em,
+  markmove={c3-b3}, markmove={b3-b1}, markmove={b1-c1}, 
+]};
+\def\OX{8mm}   % horizontal offset from node corner
+  \def\OY{8mm}   % vertical offset from node corner
+  
+  \draw[black, dashed, line width=1pt]
+    ($(board.north west)+(\OX,-\OY)$)
+    --
+    ($(board.south east)+(-\OX,\OY)$);
+\end{tikzpicture}
+\caption{}
+\label{fig:threeboard-center-reflection}
+\end{subfigure}
+\vspace{-6pt}
+    \caption{}
+    \label{fig:threeboard}
+\end{figure}
+
+\begin{artprobox}
+Following the above example in the $3 \times 3$ board, find a scenario on a $5 \times 5$ board where strategy $1$ fails for Black.
+\end{artprobox}
+
+\begin{artprobox}
+Show that on a $4 \times 4$ board, Meera cannot lose with strategy $1$. Moreover, show that Raghunatha can force a draw in this case. What happens on a $8 \times 8$ board?
+\end{artprobox}
+
+
+Still, Meera was not ready to abandon mirroring altogether. On a $2\times2$ board, the winning move for Black was to move left when White moved up, and move down when White moved right. She tried again on a $3 \times 3$ board, but this time reflecting White's moves across the main diagonal instead of opposing them direction by direction (Fig. \ref{fig:threeboard-center-reflection}).
+
+\textbf{Strategy 2 (Diagonal mirroring):} Keep the two rooks on squares paired across the main diagonal. 
+
+At every step, Black moves so that her position is the reflection of White’s position across the main diagonal of the board. In directional terms, if White moves up (or down), Black moves left (or right) by the same amount; if White moves right (or left), Black moves down (or up) by the same amount.
+
+If Professor Raghunatha moved the white rook from \fixedtt{a1} to \fixedtt{a2}, she would respond by moving her black rook from \fixedtt{c3} to \fixedtt{b3} (Fig. \ref{fig:threeboard-center-reflection}). White would then have only three options, \fixedtt{b2}, \fixedtt{c2} or \fixedtt{a3}, because \fixedtt{a1} is already used. But stepping into \fixedtt{b2} or \fixedtt{a3} meant Meera could strike from \fixedtt{b3}. So White would be forced to move to \fixedtt{c2} and she would move to \fixedtt{b1}. At this point, White may move to either \fixedtt{b2} or \fixedtt{c1}, as \fixedtt{a2} and \fixedtt{c3} have already been used. However, in either case, Meera would be poised to strike with her black rook.
+
+Meera smiled. The evasion had turned into a trap.  Meera would corner and capture the white rook every time, and always on the diagonal. She was now ready to face Professor Raghunatha.
+
+
+\begin{figure}[ht]
+\centering
+\XeTeXinterchartokenstate=0
+\begin{tikzpicture}
+  % Put the chessboard inside a node named (board)
+  \node (board) {
+    \setchessboard{showmover=false}
+    \chessboard[
+      psskak, psset, pgfstyle=border,
+      color=magHighlight, padding=0.3ex,
+      linewidth=0.1ex,
+      addwhite={Ra1}, addblack={Rh8},
+      pgfstyle=straightmove, arrow=to, linewidth=0.08em,
+      markmove={a1-a5,a5-b5,b5-b3,b3-h3,h3-h5}, color=black, markmove={h8-d8,d8-d7,d7-f7,f7-f1,f1-d1},
+      smallboard % choose size as needed
+    ]
+  };
+
+  \def\OX{6.3mm}   % horizontal offset from node corner
+  \def\OY{6.3mm}   % vertical offset from node corner
+  
+  \draw[black, dashed, line width=1pt]
+    ($(board.north west)+(\OX,-\OY)$)
+    --
+    ($(board.south east)+(-\OX,\OY)$);
+\end{tikzpicture}
+\vspace{-6pt}
+\caption{}
+\label{f:meera-Raghunatha-game}
+\end{figure}
+
+
+\section{The Duel and the Symmetry Defense}
+
+Raghunatha and Meera set up the rooks and began their duel (Fig.~\ref{f:meera-Raghunatha-game}). Raghunatha opened, sliding his white rook from \fixedtt{a1} $\to$ \fixedtt{a5}. Without hesitation, Meera replied with \fixedtt{h8} $\to$ \fixedtt{d8}. That single move was enough for Raghunatha; she had definitely seen something. 
+
+He tested her a bit more. He moved \fixedtt{a5} $\to$ \fixedtt{b5} and Meera moved \fixedtt{d8} $\to$ \fixedtt{d7}. He pressed on; \fixedtt{b5} $\to$ \fixedtt{b3} was answered with \fixedtt{d7} $\to$ \fixedtt{f7} and \fixedtt{b3} $\to$ \fixedtt{h3} with \fixedtt{f7} $\to$ \fixedtt{f1}.
+
+Raghunatha laughed, delighted. "Well played, Meera! You have clearly discovered the right idea. If you continue like this, it won’t matter what I try, you will win every time." He leaned back, his tone shifting. "But tell me $\ldots$ can you explain why your strategy works?" 
+
+Meera folded her arms, confident. "I have already checked it on a $2 \times 2$ and a $3 \times 3$ board. No matter what you do, I always win. So of course it works here as well."
+
+Raghunatha smiled. "Examples are a start, not a proof. Try to explain why it works."
+
+"After every move you make," Meera said, "I move to the square paired with yours across the main diagonal. As long as neither of us steps onto the diagonal, our rooks never line up for a capture."
+
+She continued, more carefully now. "Squares cannot be reused. So the off-diagonal squares will eventually run out. Someone must step onto the diagonal – and since you move first, that someone is you."
+
+Raghunatha nodded. "And when that happens?"
+
+"My rook is already aligned. The capture is forced."
+
+"Good," he said. "Let's tie up some loose ends. Why are you guaranteed a diagonally mirrored square that hasn't already been used? Is it possible that White is left with no legal move before any capture occurs and there are still unused squares?"
+
+\begin{artprobox}
+Show that under strategy $2$ (diagonal mirroring), Black can always move to an unused square.
+\end{artprobox}
+
+\section{New Pieces, New Rules - The Next Chapter}
+
+Raghunatha let the silence settle for a moment, and then continued. "Now think a bit more, Meera. Today we worked with rooks starting in opposite corners, beautiful symmetry handed to us from the start. But what if the rooks began on some random pair of squares? Could you still build a strategy?"
+
+He slid a few pieces aside and added, almost mischievously, "And what if I replaced the rooks entirely? A bishop? A queen? Tell me, Meera, how much of your reasoning survives when the piece itself changes?" 
+
+Meera looked at the empty board, already imagining the possibilities. The puzzle was far from over.
+
+\vskip -0.1in
+\begin{questionbox}
+ଏକ 3×3 କିମ୍ବା 4×4 ବୋର୍ଡରେ, ଦୁଇଟି ନୌକାକୁ (\raisebox{-1.2mm}{\fixedtt{\setboardfontsize{15pt}\WhiteRookOnWhite}}) ବିପରୀତ କୋଣ ବ୍ୟତୀତ ଅନ୍ୟ କୋଠିଗୁଡ଼ିକରେ ରଖ। କଳା (Black) କ’ଣ ଏବେ ବି ଜିତିବା ପାଇଁ ବାଧ୍ୟ କରିପାରିବ? କେଉଁ ପ୍ରାରମ୍ଭିକ ସ୍ଥିତିଗୁଡ଼ିକ ଅନୁକୂଳ ମନେହେଉଛି ଏବଂ କେଉଁଗୁଡ଼ିକ ନୁହେଁ?    
+\end{questionbox}
+\vskip -0.1in
+\begin{questionbox}
+ଏକ 4×4 ବୋର୍ଡରେ ନୌକା ବଦଳରେ ଦୁଇଟି ହାତୀ (\raisebox{-1.2mm}{\fixedtt{\setboardfontsize{15pt}\WhiteBishopOnWhite}}) ରଖ ଏବଂ କେଉଁ ଖେଳାଳି ପକ୍ଷେ ଅନ୍ୟକୁ ବନ୍ଦୀ କରିବା ସମ୍ଭବ, ତାହା ପରୀକ୍ଷା କର। 
+\end{questionbox}
+\vskip 0.1in
+\begin{transtable}
+\fixedtt{\setboardfontsize{15pt}\WhiteKingOnWhite \BlackKingOnWhite} & \fontsize{11pt}{10pt}\selectfont King ରାଜା & \fixedtt{\setboardfontsize{13pt}\WhiteQueenOnWhite \BlackQueenOnWhite}  & \fontsize{11pt}{10pt}\selectfont Queen ମନ୍ତ୍ରୀ \\
+\fixedtt{\setboardfontsize{15pt}\WhiteRookOnWhite \BlackRookOnWhite} & \fontsize{11pt}{10pt}\selectfont Rook ନୌକା &\fixedtt{\setboardfontsize{15pt}\WhiteBishopOnWhite \BlackBishopOnWhite}  & \fontsize{11pt}{10pt}\selectfont Bishop ହାତୀ \\
+\fixedtt{\setboardfontsize{15pt}\WhiteKnightOnWhite \BlackKnightOnWhite} & \fontsize{11pt}{10pt}\selectfont Knight ଘୋଡ଼ା & \fixedtt{\setboardfontsize{15pt}\WhitePawnOnWhite \BlackPawnOnWhite}  & \fontsize{11pt}{10pt}\selectfont Pawn ସୈନିକ \\
+\end{transtable}
+
+
+{\small
+\vskip 0.05in
+\affiliation[1.6em]{Associate Vice President, HSBC, Bengaluru; \newline
+Visiting Professor, CMI, Chennai}
+\email{himalaya@leelavati.in}
+}
+\end{document}
